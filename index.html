@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>IRON BIKE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--line:#333;--orange:#f28c28;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px 14px;background:#090909;border-bottom:2px solid var(--orange);position:sticky;top:0;z-index:2}
+h1{margin:0;color:var(--orange);letter-spacing:2px;font-size:25px}header small{color:#bbb}
+nav{display:flex;gap:7px;overflow:auto;padding:12px;background:#111;position:sticky;top:75px;z-index:2}
+nav button,.btn{border:1px solid #444;background:#242424;color:#fff;border-radius:9px;padding:10px 13px;font-weight:600;white-space:nowrap}
+nav button.active,.primary{background:var(--orange);border-color:var(--orange);color:#111}
+main{padding:14px;max-width:760px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}
+h2{font-size:19px;margin:0 0 12px;color:var(--orange)}label{display:block;color:#ddd;font-size:13px;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#101010;color:#fff;font-size:16px}
+textarea{min-height:75px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{margin-top:12px;cursor:pointer}.item{padding:11px 0;border-bottom:1px solid #333}.item:last-child{border:0}.muted{color:var(--muted);font-size:13px}.amount{color:var(--orange);font-weight:700}
+.hidden{display:none}.danger{background:#522;border-color:#833}.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header><h1>IRON BIKE</h1><small>Clínica do ferro americano · Gestão da oficina</small></header>
+<nav id="tabs"></nav><main id="app"></main><footer>IRON BIKE · Os dados ficam guardados neste dispositivo. Faz cópias de segurança regularmente.</footer>
+<script>
+const sections=["Painel","Clientes","Motociclos","Ordens","Orçamentos","Stock","Vendas","Financeiro","Cópia"];
+let db=JSON.parse(localStorage.getItem("ironbike_db")||'{"clientes":[],"motos":[],"ordens":[],"orcamentos":[],"stock":[],"vendas":[]}');
+let tab="Painel";
+function save(){localStorage.setItem("ironbike_db",JSON.stringify(db));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(n){return Number(n||0).toLocaleString("pt-PT",{style:"currency",currency:"EUR"});}
+function nav(){document.getElementById("tabs").innerHTML=sections.map(s=>`<button class="${tab===s?'active':''}" onclick="go('${s}')">${s}</button>`).join("");}
+function go(s){tab=s;render();}
+function form(fields,button,handler){return `<form onsubmit="${handler}(event)">${fields}<button class="btn primary" type="submit">${button}</button></form>`;}
+function field(label,name,type="text",extra=""){return `<label>${label}</label><input name="${name}" type="${type}" ${extra}>`;}
+function list(arr,render){return arr.length?arr.map(render).join(""):'<p class="muted">Ainda não existem registos.</p>';}
+function card(title,content){return `<section class="panel"><h2>${title}</h2>${content}</section>`;}
+function render(){
+ nav();let a=document.getElementById("app"),h="";
+ if(tab==="Painel"){
+  let total=db.vendas.reduce((s,x)=>s+ +x.valor,0),work=db.ordens.length;
+  h=card("Bem-vindo à IRON BIKE",`<div class="row"><div><div class="muted">Clientes</div><h2>${db.clientes.length}</h2></div><div><div class="muted">Ordens de trabalho</div><h2>${work}</h2></div><div><div class="muted">Vendas registadas</div><h2>${money(total)}</h2></div></div><p class="muted">Mão de obra predefinida: 35 €/hora.</p>`);
+ } else if(tab==="Clientes"){
+  h=card("Novo cliente",form(field("Nome","nome")+field("Telefone","telefone","tel")+field("Email","email","email")+`<label>Notas</label><textarea name="notas"></textarea>`,"Guardar cliente","addCliente"))+card("Clientes",list(db.clientes,x=>`<div class="item"><b>${esc(x.nome)}</b><div class="muted">${esc(x.telefone)} · ${esc(x.email)}</div><div class="muted">${esc(x.notas)}</div></div>`));
+ } else if(tab==="Motociclos"){
+  h=card("Registar motociclo",form(field("Cliente","cliente")+field("Marca / modelo","modelo")+field("Matrícula","matricula")+field("Quilómetros","km","number"),"Guardar motociclo","addMoto"))+card("Motociclos",list(db.motos,x=>`<div class="item"><b>${esc(x.modelo)}</b><div class="muted">${esc(x.cliente)} · ${esc(x.matricula)} · ${esc(x.km)} km</div></div>`));
+ } else if(tab==="Ordens"){
+  h=card("Nova ordem de trabalho",form(field("Cliente","cliente")+field("Motociclo","moto")+field("Trabalho / descrição","descricao")+`<div class="row">${field("Horas","horas","number",'step="0.1"')}${field("Peças (€)","pecas","number",'step="0.01"')}</div>`,"Criar ordem","addOrdem"))+card("Ordens",list(db.ordens,x=>`<div class="item"><b>${esc(x.cliente)} — ${esc(x.moto)}</b><div>${esc(x.descricao)}</div><div class="amount">${money(x.horas*35 + x.pecas)}</div><div class="muted">${x.horas} h × 35 €/h + peças</div></div>`));
+ } else if(tab==="Orçamentos"){
+  h=card("Novo orçamento",form(field("Cliente","cliente")+field("Motociclo","moto")+field("Descrição","descricao")+`<div class="row">${field("Mão de obra (€)","mao","number",'step="0.01"')}${field("Peças (€)","pecas","number",'step="0.01"')}</div>`,"Criar orçamento","addOrc"))+card("Orçamentos",list(db.orcamentos,x=>`<div class="item"><b>${esc(x.cliente)} — ${esc(x.moto)}</b><div>${esc(x.descricao)}</div><div class="amount">${money(+x.mao + +x.pecas)}</div><button class="btn" onclick="printOrc(${x.id})">Imprimir / PDF</button></div>`));
+ } else if(tab==="Stock"){
+  h=card("Adicionar artigo",form(field("Artigo","artigo")+`<div class="row">${field("Quantidade","qtd","number")}${field("Preço unitário (€)","preco","number",'step="0.01"')}</div>`,"Guardar artigo","addStock"))+card("Stock",list(db.stock,x=>`<div class="item"><b>${esc(x.artigo)}</b><div class="muted">${x.qtd} unidades · ${money(x.preco)} / unidade</div></div>`));
+ } else if(tab==="Vendas"){
+  h=card("Registar venda",form(field("Descrição","descricao")+`<div class="row">${field("Valor (€)","valor","number",'step="0.01"')}${field("Data","data","date")}</div>`,"Registar venda","addVenda"))+card("Vendas",list(db.vendas,x=>`<div class="item">${esc(x.data)} · ${esc(x.descricao)} <span class="amount">${money(x.valor)}</span></div>`));
+ } else if(tab==="Financeiro"){
+  let v=db.vendas.reduce((s,x)=>s+ +x.valor,0),o=db.ordens.reduce((s,x)=>s+x.horas*35+x.pecas,0);
+  h=card("Resumo",`<p>Vendas registadas: <b class="amount">${money(v)}</b></p><p>Valor estimado das ordens: <b class="amount">${money(o)}</b></p><p class="muted">Este resumo não substitui a contabilidade nem calcula impostos ou IVA.</p>`);
+ } else if(tab==="Cópia"){
+  h=card("Cópia de segurança",`<p class="muted">Exporta os teus registos para um ficheiro. Guarda-o num local seguro. A importação substitui os dados atuais.</p><div class="actions"><button class="btn primary" onclick="backup()">Exportar cópia</button><label class="btn">Importar cópia<input type="file" accept="application/json" style="display:none" onchange="restore(event)"></label></div>`);
+ }
+ a.innerHTML=h;
+}
+function data(f){return Object.fromEntries(new FormData(f).entries());}
+function addCliente(e){e.preventDefault();db.clientes.push(data(e.target));save();render();}
+function addMoto(e){e.preventDefault();db.motos.push(data(e.target));save();render();}
+function addOrdem(e){e.preventDefault();let x=data(e.target);x.horas=+x.horas;x.pecas=+x.pecas;db.ordens.push(x);save();render();}
+function addOrc(e){e.preventDefault();let x=data(e.target);x.id=Date.now();db.orcamentos.push(x);save();render();}
+function addStock(e){e.preventDefault();let x=data(e.target);x.qtd=+x.qtd;x.preco=+x.preco;db.stock.push(x);save();render();}
+function addVenda(e){e.preventDefault();db.vendas.push(data(e.target));save();render();}
+function printOrc(id){let x=db.orcamentos.find(y=>y.id===id);let w=window.open("","_blank");w.document.write(`<html><meta charset="utf-8"><title>Orçamento IRON BIKE</title><body style="font:16px Arial;padding:30px"><h1>IRON BIKE</h1><h2>ORÇAMENTO</h2><p>Cliente: ${esc(x.cliente)}</p><p>Motociclo: ${esc(x.moto)}</p><p>${esc(x.descricao)}</p><h2>Total: ${money(+x.mao + +x.pecas)}</h2><script>window.print()<\/script></body></html>`);w.document.close();}
+function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="iron-bike-copia.json";a.click();URL.revokeObjectURL(u);}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();render();alert("Cópia importada.");}catch{alert("Ficheiro inválido.");}};r.readAsText(f);}
+render();
+</script></body></html>
