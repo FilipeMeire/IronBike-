@@ -1,0 +1,13 @@
+IRON BIKE — pacote para GitHub Pages
+
+Conteúdo pronto para publicação como site estático:
+- index.html (aplicação)
+- manifest.webmanifest (instalação no iPhone)
+- sw.js (funcionamento offline após primeira abertura)
+- icon.svg (ícone)
+
+No GitHub, criar um repositório público chamado iron-bike, carregar estes quatro ficheiros diretamente na raiz (não carregar a pasta deploy), e em Settings > Pages escolher Deploy from a branch, branch main e pasta /(root), guardar. O endereço será https://NOME-DE-UTILIZADOR.github.io/iron-bike/.
+
+No iPhone: abrir o endereço no Safari > Partilhar > Adicionar ao ecrã principal.
+
+Aviso: os dados ficam apenas no armazenamento local do navegador/dispositivo. Fazer cópias de segurança em Definições. Não há sincronização entre dispositivos.

@@ -3,75 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
-<title>IRON BIKE</title>
+<meta name="theme-color" content="#171717">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IRON BIKE">
 <link rel="manifest" href="manifest.webmanifest">
+<title>IRON BIKE</title>
 <style>
-:root{--bg:#101010;--panel:#1b1b1b;--line:#333;--orange:#f28c28;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:22px 18px 14px;background:#090909;border-bottom:2px solid var(--orange);position:sticky;top:0;z-index:2}
-h1{margin:0;color:var(--orange);letter-spacing:2px;font-size:25px}header small{color:#bbb}
-nav{display:flex;gap:7px;overflow:auto;padding:12px;background:#111;position:sticky;top:75px;z-index:2}
-nav button,.btn{border:1px solid #444;background:#242424;color:#fff;border-radius:9px;padding:10px 13px;font-weight:600;white-space:nowrap}
-nav button.active,.primary{background:var(--orange);border-color:var(--orange);color:#111}
-main{padding:14px;max-width:760px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}
-h2{font-size:19px;margin:0 0 12px;color:var(--orange)}label{display:block;color:#ddd;font-size:13px;margin:10px 0 5px}
-input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#101010;color:#fff;font-size:16px}
-textarea{min-height:75px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{margin-top:12px;cursor:pointer}.item{padding:11px 0;border-bottom:1px solid #333}.item:last-child{border:0}.muted{color:var(--muted);font-size:13px}.amount{color:var(--orange);font-weight:700}
-.hidden{display:none}.danger{background:#522;border-color:#833}.actions{display:flex;gap:8px;flex-wrap:wrap}
-footer{text-align:center;color:#777;font-size:12px;padding:25px}
+:root{--bg:#111;--panel:#1d1d1d;--panel2:#262626;--orange:#f28c28;--text:#f5f5f5;--muted:#aaa;--line:#393939}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 16px;background:#191919;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.shield{width:48px;height:48px;border:2px solid var(--orange);border-radius:12px;display:grid;place-items:center;color:var(--orange);font-size:25px;font-weight:900}
+h1{font-size:21px;letter-spacing:1.5px;margin:0}header small{color:var(--orange);letter-spacing:2px;font-weight:700}
+main{padding:16px;max-width:760px;margin:auto}.view{display:none}.view.active{display:block}
+h2{font-size:20px;margin:4px 0 14px}.sub{color:var(--muted);font-size:13px;margin-top:-8px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.tile{min-height:105px;text-align:left;color:var(--text);font-size:15px;font-weight:700}
+.tile b{display:block;color:var(--orange);font-size:25px;margin-bottom:9px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #494949;border-radius:10px;background:#101010;color:white;font:16px inherit}
+textarea{min-height:78px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 14px;background:var(--orange);color:#171717;font-weight:800;font-size:15px}
+button.secondary{background:#333;color:#fff;border:1px solid #555}
+button.danger{background:#552727;color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.list{display:grid;gap:9px;margin-top:14px}.item{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:12px}
+.item strong{display:block}.item small{color:var(--muted);display:block;margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191919;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:transparent;color:#aaa;padding:7px 2px;font-size:10px;flex:1;min-width:0}
+nav button.active{color:var(--orange)}nav span{display:block;font-size:20px;margin-bottom:2px}
+.kpi{font-size:27px;font-weight:800;color:var(--orange)}.muted{color:var(--muted)}.empty{color:var(--muted);padding:18px;text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.note{background:#302416;border:1px solid #68451e;color:#ffd9ad;padding:12px;border-radius:10px;font-size:13px;line-height:1.4}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media print{header,nav,.no-print,button{display:none!important}body{background:white;color:black;padding:0}.card,.item{background:white;color:black;border:1px solid #aaa}.muted,small{color:#444!important}}
 </style>
 </head>
 <body>
-<header><h1>IRON BIKE</h1><small>Clínica do ferro americano · Gestão da oficina</small></header>
-<nav id="tabs"></nav><main id="app"></main><footer>IRON BIKE · Os dados ficam guardados neste dispositivo. Faz cópias de segurança regularmente.</footer>
+<header><div class="brand"><div class="shield">IB</div><div><h1>IRON BIKE</h1><small>MOTORCYCLES · CLÍNICA DO FERRO AMERICANO</small></div></div></header>
+<main>
+<section id="home" class="view active">
+<h2>Painel da oficina</h2><p class="sub">Gestão simples, diretamente neste iPhone.</p>
+<div class="grid">
+<button class="tile" onclick="show('clients')"><b id="kClients">0</b>Clientes</button>
+<button class="tile" onclick="show('bikes')"><b id="kBikes">0</b>Motociclos</button>
+<button class="tile" onclick="show('jobs')"><b id="kJobs">0</b>Ordens de trabalho</button>
+<button class="tile" onclick="show('quotes')"><b id="kQuotes">0</b>Orçamentos</button>
+<button class="tile" onclick="show('stock')"><b id="kStock">0</b>Artigos em stock</button>
+<button class="tile" onclick="show('finance')"><b id="kRevenue">0,00 €</b>Vendas registadas</button>
+</div>
+<hr><div class="note">Os dados ficam guardados localmente neste iPhone. Não existe conta nem sincronização automática. Faz cópias de segurança regularmente em <b>Definições</b>.</div>
+</section>
+
+<section id="clients" class="view">
+<h2>Clientes</h2><div class="formgrid">
+<div><label>Nome *</label><input id="cName" placeholder="Nome do cliente"></div>
+<div><label>Telefone</label><input id="cPhone" type="tel" placeholder="Contacto"></div><div><label>Morada</label><input id="cAddress" placeholder="Rua, código postal, localidade"></div>
+<div><label>Email</label><input id="cEmail" type="email" placeholder="Email"></div>
+<div><label>NIF</label><input id="cNif" placeholder="NIF"></div>
+</div><label>Notas</label><textarea id="cNotes" placeholder="Observações"></textarea>
+<div class="actions"><button onclick="addClient()">Guardar cliente</button></div><div id="clientList" class="list"></div>
+</section>
+
+<section id="bikes" class="view">
+<h2>Motociclos</h2><div class="formgrid">
+<div><label>Cliente *</label><select id="bClient"></select></div><div><label>Marca</label><input id="bMake" placeholder="Harley-Davidson"></div>
+<div><label>Modelo</label><input id="bModel" placeholder="Low Rider ST"></div><div><label>Matrícula</label><input id="bPlate" placeholder="AA-00-AA"></div>
+<div><label>Ano</label><input id="bYear" type="number" placeholder="2022"></div><div><label>Quilómetros</label><input id="bKm" type="number" placeholder="45000"></div>
+</div><label>N.º quadro / VIN</label><input id="bVin" placeholder="VIN"><div class="actions"><button onclick="addBike()">Guardar motociclo</button></div><div id="bikeList" class="list"></div>
+</section>
+
+<section id="jobs" class="view">
+<h2>Ordens de trabalho</h2><div class="formgrid">
+<div><label>Cliente *</label><select id="jClient"></select></div><div><label>Motociclo</label><select id="jBike"></select></div>
+<div><label>Data</label><input id="jDate" type="date"></div><div><label>Quilómetros</label><input id="jKm" type="number"></div>
+<div><label>Horas de mão de obra</label><input id="jHours" type="number" step=".1" value="1"></div><div><label>Preço mão de obra €/h</label><input id="jRate" type="number" step=".01" value="35"></div>
+</div><label>Trabalhos / diagnóstico</label><textarea id="jWork" placeholder="Descrição dos trabalhos..."></textarea>
+<label>Peças e materiais (€)</label><input id="jParts" type="number" step=".01" value="0">
+<div class="actions"><button onclick="addJob()">Guardar ordem</button></div><div id="jobList" class="list"></div>
+</section>
+
+<section id="quotes" class="view">
+<h2>Orçamentos</h2><div class="formgrid">
+<div><label>Cliente *</label><select id="qClient"></select></div><div><label>Motociclo</label><input id="qBike" placeholder="Modelo / matrícula"></div>
+<div><label>N.º orçamento</label><input id="qNumber" placeholder="Automático"></div><div><label>Data</label><input id="qDate" type="date"></div>
+<div><label>Horas</label><input id="qHours" type="number" step=".1" value="1"></div><div><label>Mão de obra €/h</label><input id="qRate" type="number" value="35" step=".01"></div>
+<div><label>Peças / acessórios (€)</label><input id="qParts" type="number" step=".01" value="0"></div>
+</div><label>Descrição / observações</label><textarea id="qDesc"></textarea><div class="actions"><button onclick="addQuote()">Guardar orçamento</button></div><div id="quoteList" class="list"></div>
+</section>
+
+<section id="stock" class="view">
+<h2>Stock</h2><div class="formgrid">
+<div><label>Artigo *</label><input id="sName" placeholder="Nome / referência"></div><div><label>Fornecedor</label><input id="sSupplier" placeholder="Fornecedor"></div><div><label>Referência OEM</label><input id="sOem" placeholder="Referência OEM"></div><div><label>Referência fornecedor</label><input id="sSupplierRef" placeholder="Referência do fornecedor"></div><div><label>Fotografia</label><input id="sPhoto" type="file" accept="image/*" capture="environment"></div><div><label>Quantidade</label><input id="sQty" type="number" value="1"></div>
+<div><label>Custo unitário (€)</label><input id="sCost" type="number" step=".01" value="0"></div><div><label>Preço venda (€)</label><input id="sPrice" type="number" step=".01" value="0"></div>
+</div><div class="actions"><button onclick="addStock()">Adicionar artigo</button></div><div id="stockList" class="list"></div>
+</section>
+
+<section id="finance" class="view">
+<h2>Financeiro</h2><div class="card"><div class="muted">Total de ordens de trabalho</div><div class="kpi" id="fJobs">0,00 €</div><hr><div class="muted">Total de orçamentos guardados (não faturados)</div><div class="kpi" id="fQuotes">0,00 €</div></div>
+<h3>Venda de artigo em stock</h3><label>Artigo</label><select id="saleStock"></select><div class="formgrid"><div><label>Quantidade</label><input id="saleQty" type="number" min="1" value="1"></div><div><label>Preço unitário (€)</label><input id="salePrice" type="number" step=".01" readonly></div></div><label>Descrição / cliente (opcional)</label><input id="fDesc" placeholder="Ex.: venda ao balcão / cliente"><div class="actions"><button onclick="addStockSale()">Registar venda e descontar stock</button></div><hr><h3>Outras receitas</h3><label>Valor (€)</label><input id="fAmount" type="number" step=".01" placeholder="0,00"><div class="actions"><button onclick="addSale()">Registar receita</button></div><div id="saleList" class="list"></div>
+</section>
+
+<section id="settings" class="view">
+<h2>Definições e cópias de segurança</h2><div class="card">
+<p>Os registos são guardados no armazenamento deste navegador no iPhone.</p>
+<div class="actions"><button onclick="backup()">Exportar cópia de segurança</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Importar cópia</button><input id="restoreFile" type="file" accept="application/json" hidden onchange="restore(event)"></div>
+<hr><label>Preço de mão de obra predefinido (€/h)</label><input id="defaultRate" type="number" value="35"><div class="actions"><button onclick="saveSettings()">Guardar preço</button><button class="danger" onclick="clearAll()">Apagar todos os dados</button></div>
+</div><p class="note">Atenção: apagar os dados é irreversível se não tiveres uma cópia de segurança. A app não envia dados para nenhum servidor.</p>
+</section>
+</main>
+<nav class="no-print">
+<button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Início</button>
+<button data-page="clients" onclick="show('clients')"><span>♙</span>Clientes</button>
+<button data-page="jobs" onclick="show('jobs')"><span>🔧</span>Oficina</button>
+<button data-page="quotes" onclick="show('quotes')"><span>▤</span>Orçamentos</button>
+<button data-page="stock" onclick="show('stock')"><span>▣</span>Stock</button>
+<button data-page="finance" onclick="show('finance')"><span>€</span>Vendas</button>
+<button data-page="settings" onclick="show('settings')"><span>⚙</span>Mais</button>
+</nav>
 <script>
-const sections=["Painel","Clientes","Motociclos","Ordens","Orçamentos","Stock","Vendas","Financeiro","Cópia"];
-let db=JSON.parse(localStorage.getItem("ironbike_db")||'{"clientes":[],"motos":[],"ordens":[],"orcamentos":[],"stock":[],"vendas":[]}');
-let tab="Painel";
-function save(){localStorage.setItem("ironbike_db",JSON.stringify(db));}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function money(n){return Number(n||0).toLocaleString("pt-PT",{style:"currency",currency:"EUR"});}
-function nav(){document.getElementById("tabs").innerHTML=sections.map(s=>`<button class="${tab===s?'active':''}" onclick="go('${s}')">${s}</button>`).join("");}
-function go(s){tab=s;render();}
-function form(fields,button,handler){return `<form onsubmit="${handler}(event)">${fields}<button class="btn primary" type="submit">${button}</button></form>`;}
-function field(label,name,type="text",extra=""){return `<label>${label}</label><input name="${name}" type="${type}" ${extra}>`;}
-function list(arr,render){return arr.length?arr.map(render).join(""):'<p class="muted">Ainda não existem registos.</p>';}
-function card(title,content){return `<section class="panel"><h2>${title}</h2>${content}</section>`;}
+const KEY='ironbike_local_v1';
+let db;try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){db=null}db=db||{clients:[],bikes:[],jobs:[],quotes:[],stock:[],sales:[],rate:35};db.clients??=[];db.bikes??=[];db.jobs??=[];db.quotes??=[];db.stock??=[];db.sales??=[];
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), num=id=>Number($(id).value)||0;
+const money=n=>(Number(n)||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));render();window.scrollTo(0,0)}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function clientName(id){return db.clients.find(x=>x.id===id)?.name||'Cliente removido'}
+function bikeName(id){let b=db.bikes.find(x=>x.id===id);return b?[b.make,b.model,b.plate].filter(Boolean).join(' · '):''}
+function fillSelect(id,items,placeholder){let el=$(id);if(!el)return;let old=el.value;el.innerHTML='<option value="">'+placeholder+'</option>'+items.map(x=>`<option value="${x.id}">${escapeHtml(x.name||x.label)}</option>`).join('');if(items.some(x=>x.id===old))el.value=old}
 function render(){
- nav();let a=document.getElementById("app"),h="";
- if(tab==="Painel"){
-  let total=db.vendas.reduce((s,x)=>s+ +x.valor,0),work=db.ordens.length;
-  h=card("Bem-vindo à IRON BIKE",`<div class="row"><div><div class="muted">Clientes</div><h2>${db.clientes.length}</h2></div><div><div class="muted">Ordens de trabalho</div><h2>${work}</h2></div><div><div class="muted">Vendas registadas</div><h2>${money(total)}</h2></div></div><p class="muted">Mão de obra predefinida: 35 €/hora.</p>`);
- } else if(tab==="Clientes"){
-  h=card("Novo cliente",form(field("Nome","nome")+field("Telefone","telefone","tel")+field("Email","email","email")+`<label>Notas</label><textarea name="notas"></textarea>`,"Guardar cliente","addCliente"))+card("Clientes",list(db.clientes,x=>`<div class="item"><b>${esc(x.nome)}</b><div class="muted">${esc(x.telefone)} · ${esc(x.email)}</div><div class="muted">${esc(x.notas)}</div></div>`));
- } else if(tab==="Motociclos"){
-  h=card("Registar motociclo",form(field("Cliente","cliente")+field("Marca / modelo","modelo")+field("Matrícula","matricula")+field("Quilómetros","km","number"),"Guardar motociclo","addMoto"))+card("Motociclos",list(db.motos,x=>`<div class="item"><b>${esc(x.modelo)}</b><div class="muted">${esc(x.cliente)} · ${esc(x.matricula)} · ${esc(x.km)} km</div></div>`));
- } else if(tab==="Ordens"){
-  h=card("Nova ordem de trabalho",form(field("Cliente","cliente")+field("Motociclo","moto")+field("Trabalho / descrição","descricao")+`<div class="row">${field("Horas","horas","number",'step="0.1"')}${field("Peças (€)","pecas","number",'step="0.01"')}</div>`,"Criar ordem","addOrdem"))+card("Ordens",list(db.ordens,x=>`<div class="item"><b>${esc(x.cliente)} — ${esc(x.moto)}</b><div>${esc(x.descricao)}</div><div class="amount">${money(x.horas*35 + x.pecas)}</div><div class="muted">${x.horas} h × 35 €/h + peças</div></div>`));
- } else if(tab==="Orçamentos"){
-  h=card("Novo orçamento",form(field("Cliente","cliente")+field("Motociclo","moto")+field("Descrição","descricao")+`<div class="row">${field("Mão de obra (€)","mao","number",'step="0.01"')}${field("Peças (€)","pecas","number",'step="0.01"')}</div>`,"Criar orçamento","addOrc"))+card("Orçamentos",list(db.orcamentos,x=>`<div class="item"><b>${esc(x.cliente)} — ${esc(x.moto)}</b><div>${esc(x.descricao)}</div><div class="amount">${money(+x.mao + +x.pecas)}</div><button class="btn" onclick="printOrc(${x.id})">Imprimir / PDF</button></div>`));
- } else if(tab==="Stock"){
-  h=card("Adicionar artigo",form(field("Artigo","artigo")+`<div class="row">${field("Quantidade","qtd","number")}${field("Preço unitário (€)","preco","number",'step="0.01"')}</div>`,"Guardar artigo","addStock"))+card("Stock",list(db.stock,x=>`<div class="item"><b>${esc(x.artigo)}</b><div class="muted">${x.qtd} unidades · ${money(x.preco)} / unidade</div></div>`));
- } else if(tab==="Vendas"){
-  h=card("Registar venda",form(field("Descrição","descricao")+`<div class="row">${field("Valor (€)","valor","number",'step="0.01"')}${field("Data","data","date")}</div>`,"Registar venda","addVenda"))+card("Vendas",list(db.vendas,x=>`<div class="item">${esc(x.data)} · ${esc(x.descricao)} <span class="amount">${money(x.valor)}</span></div>`));
- } else if(tab==="Financeiro"){
-  let v=db.vendas.reduce((s,x)=>s+ +x.valor,0),o=db.ordens.reduce((s,x)=>s+x.horas*35+x.pecas,0);
-  h=card("Resumo",`<p>Vendas registadas: <b class="amount">${money(v)}</b></p><p>Valor estimado das ordens: <b class="amount">${money(o)}</b></p><p class="muted">Este resumo não substitui a contabilidade nem calcula impostos ou IVA.</p>`);
- } else if(tab==="Cópia"){
-  h=card("Cópia de segurança",`<p class="muted">Exporta os teus registos para um ficheiro. Guarda-o num local seguro. A importação substitui os dados atuais.</p><div class="actions"><button class="btn primary" onclick="backup()">Exportar cópia</button><label class="btn">Importar cópia<input type="file" accept="application/json" style="display:none" onchange="restore(event)"></label></div>`);
- }
- a.innerHTML=h;
+['kClients','kBikes','kJobs','kQuotes','kStock'].forEach((id,i)=>$(id).textContent=[db.clients.length,db.bikes.length,db.jobs.length,db.quotes.length,db.stock.length][i]);
+$('kRevenue').textContent=money(db.sales.reduce((a,x)=>a+x.amount,0));
+$('clientList').innerHTML=db.clients.map(x=>`<div class="item"><strong>${escapeHtml(x.name)}</strong><small>${escapeHtml([x.phone,x.email,x.nif,x.address].filter(Boolean).join(' · '))}</small><small>${escapeHtml(x.notes||'')}</small></div>`).join('')||'<div class="empty">Ainda não existem clientes.</div>';
+$('bikeList').innerHTML=db.bikes.map(x=>`<div class="item"><strong>${escapeHtml([x.make,x.model].filter(Boolean).join(' '))}</strong><small>${escapeHtml(clientName(x.client))} · ${escapeHtml(x.plate)} · ${escapeHtml(x.km)} km · ${escapeHtml(x.year)}</small><small>VIN: ${escapeHtml(x.vin)}</small></div>`).join('')||'<div class="empty">Ainda não existem motociclos.</div>';
+$('jobList').innerHTML=db.jobs.slice().reverse().map(x=>`<div class="item"><strong>Ordem · ${escapeHtml(x.date)} · ${money(x.total)}</strong><small>${escapeHtml(clientName(x.client))} · ${escapeHtml(bikeName(x.bike))}</small><small>${escapeHtml(x.work)}</small><div class="actions no-print"><button class="secondary" onclick="printJob('${x.id}')">Imprimir / PDF</button></div></div>`).join('')||'<div class="empty">Ainda não existem ordens.</div>';
+$('quoteList').innerHTML=db.quotes.slice().reverse().map(x=>`<div class="item"><strong>Orçamento ${escapeHtml(x.number)} · ${money(x.total)}</strong><small>${escapeHtml(clientName(x.client))} · ${escapeHtml(x.date)} · ${escapeHtml(x.bike)}</small><small>${escapeHtml(x.desc)}</small><div class="actions no-print"><button class="secondary" onclick="printQuote('${x.id}')">Imprimir / PDF</button></div></div>`).join('')||'<div class="empty">Ainda não existem orçamentos.</div>';
+$('stockList').innerHTML=db.stock.map(x=>`<div class="item">${x.photo?`<img src="${x.photo}" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:8px;float:right">`:''}<strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.supplier||'')} · OEM: ${escapeHtml(x.oem||'')} · Ref. fornecedor: ${escapeHtml(x.supplierRef||'')}</small><small>Quantidade: ${x.qty} · Custo: ${money(x.cost)} · Venda: ${money(x.price)}</small><div class="actions no-print"><button class="secondary" onclick="adjustStock('${x.id}',1)">+1</button><button class="secondary" onclick="adjustStock('${x.id}',-1)">−1</button></div></div>`).join('')||'<div class="empty">Stock vazio.</div>';
+$('fJobs').textContent=money(db.jobs.reduce((a,x)=>a+x.total,0));$('fQuotes').textContent=money(db.quotes.reduce((a,x)=>a+x.total,0));
+$('saleList').innerHTML=db.sales.slice().reverse().map(x=>`<div class="item"><strong>${money(x.amount)}</strong><small>${escapeHtml(x.date)} · ${escapeHtml(x.item?`${x.qty} × ${x.item}`:'Receita')} · ${escapeHtml(x.desc)}</small></div>`).join('')||'<div class="empty">Ainda não existem receitas registadas.</div>';
+fillSelect('bClient',db.clients.map(x=>({id:x.id,name:x.name})),'Selecionar cliente');fillSelect('jClient',db.clients.map(x=>({id:x.id,name:x.name})),'Selecionar cliente');fillSelect('qClient',db.clients.map(x=>({id:x.id,name:x.name})),'Selecionar cliente');
+fillSelect('jBike',db.bikes.map(x=>({id:x.id,name:[x.make,x.model,x.plate].filter(Boolean).join(' · ')})),'Selecionar motociclo (opcional)');
+fillSelect('saleStock',db.stock.map(x=>({id:x.id,name:`${x.name} · stock ${x.qty} · ${money(x.price)}`})),'Selecionar artigo');
+$('defaultRate').value=db.rate??35;let si=$('saleStock');if(si&&si.value){let it=db.stock.find(x=>x.id===si.value);$('salePrice').value=it?.price??0}else if($('salePrice'))$('salePrice').value=db.stock[0]?.price??0;
 }
-function data(f){return Object.fromEntries(new FormData(f).entries());}
-function addCliente(e){e.preventDefault();db.clientes.push(data(e.target));save();render();}
-function addMoto(e){e.preventDefault();db.motos.push(data(e.target));save();render();}
-function addOrdem(e){e.preventDefault();let x=data(e.target);x.horas=+x.horas;x.pecas=+x.pecas;db.ordens.push(x);save();render();}
-function addOrc(e){e.preventDefault();let x=data(e.target);x.id=Date.now();db.orcamentos.push(x);save();render();}
-function addStock(e){e.preventDefault();let x=data(e.target);x.qtd=+x.qtd;x.preco=+x.preco;db.stock.push(x);save();render();}
-function addVenda(e){e.preventDefault();db.vendas.push(data(e.target));save();render();}
-function printOrc(id){let x=db.orcamentos.find(y=>y.id===id);let w=window.open("","_blank");w.document.write(`<html><meta charset="utf-8"><title>Orçamento IRON BIKE</title><body style="font:16px Arial;padding:30px"><h1>IRON BIKE</h1><h2>ORÇAMENTO</h2><p>Cliente: ${esc(x.cliente)}</p><p>Motociclo: ${esc(x.moto)}</p><p>${esc(x.descricao)}</p><h2>Total: ${money(+x.mao + +x.pecas)}</h2><script>window.print()<\/script></body></html>`);w.document.close();}
-function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="iron-bike-copia.json";a.click();URL.revokeObjectURL(u);}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();render();alert("Cópia importada.");}catch{alert("Ficheiro inválido.");}};r.readAsText(f);}
+function addClient(){if(!val('cName'))return alert('Indica o nome do cliente.');db.clients.push({id:uid(),name:val('cName'),phone:val('cPhone'),email:val('cEmail'),nif:val('cNif'),address:val('cAddress'),notes:val('cNotes')});['cName','cPhone','cEmail','cNif','cAddress','cNotes'].forEach(x=>$(x).value='');save()}
+function addBike(){if(!val('bClient'))return alert('Seleciona um cliente.');db.bikes.push({id:uid(),client:val('bClient'),make:val('bMake'),model:val('bModel'),plate:val('bPlate'),year:val('bYear'),km:val('bKm'),vin:val('bVin')});['bMake','bModel','bPlate','bYear','bKm','bVin'].forEach(x=>$(x).value='');save()}
+function addJob(){if(!val('jClient'))return alert('Seleciona um cliente.');let total=num('jHours')*num('jRate')+num('jParts');db.jobs.push({id:uid(),client:val('jClient'),bike:val('jBike'),date:val('jDate')||new Date().toISOString().slice(0,10),km:num('jKm'),hours:num('jHours'),rate:num('jRate'),parts:num('jParts'),work:val('jWork'),total});$('jWork').value='';$('jParts').value='0';save()}
+function addQuote(){if(!val('qClient'))return alert('Seleciona um cliente.');let total=num('qHours')*num('qRate')+num('qParts');db.quotes.push({id:uid(),number:val('qNumber')||String(db.quotes.length+1).padStart(4,'0'),client:val('qClient'),bike:val('qBike'),date:val('qDate')||new Date().toISOString().slice(0,10),hours:num('qHours'),rate:num('qRate'),parts:num('qParts'),desc:val('qDesc'),total});['qNumber','qBike','qDesc'].forEach(x=>$(x).value='');$('qParts').value='0';save()}
+async function addStock(){if(!val('sName'))return alert('Indica o artigo.');let photo='';let f=$('sPhoto').files[0];if(f){if(f.size>1500000)return alert('A fotografia é demasiado grande. Escolhe uma imagem até 1,5 MB.');photo=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}db.stock.push({id:uid(),name:val('sName'),supplier:val('sSupplier'),oem:val('sOem'),supplierRef:val('sSupplierRef'),photo,qty:Math.max(0,num('sQty')),cost:num('sCost'),price:num('sPrice')});['sName','sSupplier','sOem','sSupplierRef','sPhoto'].forEach(x=>$(x).value='');save()}
+function addStockSale(){let id=val('saleStock'),it=db.stock.find(x=>x.id===id),q=Math.floor(num('saleQty'));if(!it)return alert('Seleciona um artigo.');if(q<1)return alert('Indica uma quantidade válida.');if(it.qty<q)return alert('Stock insuficiente. Disponível: '+it.qty);let price=num('salePrice')||it.price;it.qty-=q;db.sales.push({id:uid(),type:'stock',stockId:id,item:it.name,qty:q,unitPrice:price,amount:q*price,desc:val('fDesc'),date:new Date().toISOString().slice(0,10)});$('saleQty').value=1;$('fDesc').value='';save()}
+$('saleStock')?.addEventListener('change',()=>{let it=db.stock.find(x=>x.id===val('saleStock'));$('salePrice').value=it?.price??0})
+function adjustStock(id,d){let x=db.stock.find(x=>x.id===id);if(x){x.qty=Math.max(0,x.qty+d);save()}}
+function addSale(){if(num('fAmount')<=0)return alert('Indica um valor válido.');db.sales.push({id:uid(),amount:num('fAmount'),desc:val('fDesc'),date:new Date().toISOString().slice(0,10)});$('fAmount').value='';$('fDesc').value='';save()}
+function saveSettings(){db.rate=num('defaultRate');save();alert('Preço predefinido guardado.')}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='IRON-BIKE-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.clients||!x.jobs)throw 0;if(confirm('Substituir os dados atuais pela cópia?')){db=x;save();alert('Cópia importada.')}}catch(_){alert('Ficheiro de cópia inválido.')}};r.readAsText(f);e.target.value=''}
+function clearAll(){if(confirm('Tens a certeza? Todos os registos serão apagados.')){localStorage.removeItem(KEY);db={clients:[],bikes:[],jobs:[],quotes:[],stock:[],sales:[],rate:35};save()}}
+function printDoc(title,body){let w=window.open('','_blank');if(!w)return alert('Permite janelas de impressão para gerar o PDF.');w.document.write(`<html><head><title>${title}</title><style>body{font:14px Arial;padding:35px;color:#222}h1{color:#d87517}hr{border:0;border-top:1px solid #aaa;margin:20px 0}.total{font-size:22px;font-weight:bold;margin-top:25px}small{color:#666}</style></head><body><h1>IRON BIKE</h1><b>MOTORCYCLES · CLÍNICA DO FERRO AMERICANO</b><hr><h2>${title}</h2>${body}<hr><small>Documento emitido pela aplicação IRON BIKE.</small></body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),300)}
+function printQuote(id){let x=db.quotes.find(x=>x.id===id);printDoc('ORÇAMENTO',`<p><b>N.º:</b> ${escapeHtml(x.number)} &nbsp; <b>Data:</b> ${escapeHtml(x.date)}</p><p><b>Cliente:</b> ${escapeHtml(clientName(x.client))}</p><p><b>Motociclo:</b> ${escapeHtml(x.bike)}</p><p><b>Acessórios / Peças Harley-Davidson</b></p><p>${escapeHtml(x.desc)}</p><p>Mão de obra: ${x.hours} h × ${money(x.rate)} = ${money(x.hours*x.rate)}</p><p>Peças / acessórios: ${money(x.parts)}</p><div class="total">TOTAL: ${money(x.total)}</div><p>Observações: ____________________________________</p><p>Assinatura do cliente: ___________________________</p>`)}
+function printJob(id){let x=db.jobs.find(x=>x.id===id);printDoc('ORDEM DE TRABALHO',`<p><b>Data:</b> ${escapeHtml(x.date)}</p><p><b>Cliente:</b> ${escapeHtml(clientName(x.client))}</p><p><b>Motociclo:</b> ${escapeHtml(bikeName(x.bike))}</p><p><b>Quilómetros:</b> ${x.km}</p><p><b>Trabalhos:</b><br>${escapeHtml(x.work)}</p><p>Mão de obra: ${x.hours} h × ${money(x.rate)} = ${money(x.hours*x.rate)}</p><p>Peças / materiais: ${money(x.parts)}</p><div class="total">TOTAL: ${money(x.total)}</div><p>Assinatura: ______________________________</p>`)}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
-</script></body></html>
+</script>
+</body></html>
